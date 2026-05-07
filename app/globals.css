@@ -4,6 +4,43 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  /* App surfaces */
+  --color-bg: #0F0F0F;
+  --color-surface: #161616;
+  --color-surface-2: #1E1E1E;
+
+  /* Text */
+  --color-text-primary: #F0EDE8;
+  --color-text-secondary: #8C8984;
+  --color-text-tertiary: #5C5956;
+
+  /* Border strong (--color-border is already mapped via @theme inline to var(--border)) */
+  --color-border-strong: #3D3D3D;
+
+  /* Task type: read (purple) */
+  --color-read: #7C6AF5;
+  --color-read-muted: #2D2748;
+  --color-read-border: #4A3E8C;
+
+  /* Task type: code (teal) */
+  --color-code: #2DD4A0;
+  --color-code-muted: #0D3028;
+  --color-code-border: #1A6650;
+
+  /* Task type: build (orange) */
+  --color-build: #F27840;
+  --color-build-muted: #331A0A;
+  --color-build-border: #7A3D1A;
+
+  /* Streak (amber) */
+  --color-streak: #F5C842;
+  --color-streak-muted: #2E2508;
+
+  /* font-display utility → Sora (via --font-sans which layout.tsx sets to Sora) */
+  --font-display: var(--font-sans);
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: var(--font-sans);
@@ -83,7 +120,7 @@
 }
 
 .dark {
-    --background: oklch(0.145 0 0);
+    --background: oklch(0.057 0 0);
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.205 0 0);
     --card-foreground: oklch(0.985 0 0);
@@ -98,7 +135,7 @@
     --accent: oklch(0.269 0 0);
     --accent-foreground: oklch(0.985 0 0);
     --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
+    --border: oklch(0.22 0 0);
     --input: oklch(1 0 0 / 15%);
     --ring: oklch(0.556 0 0);
     --chart-1: oklch(0.87 0 0);
@@ -121,7 +158,7 @@
     @apply border-border outline-ring/50;
     }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-bg text-text-primary font-display antialiased;
     }
   html {
     @apply font-sans;
